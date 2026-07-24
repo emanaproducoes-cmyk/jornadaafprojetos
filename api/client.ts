@@ -26,8 +26,10 @@ export default async function handler(req: any, res: any) {
 
   try {
     // Escapa aspas para evitar quebrar a formula do Airtable
-    const safeToken = token.replace(/"/g, '\\"')
-    const formula = encodeURIComponent(`{Token} = "${safeToken}"`)
+    // Comparacao case-insensitive: nao importa se o token foi digitado,
+    // autocompletado ou copiado com letras maiusculas/minusculas diferentes.
+    const safeToken = token.replace(/"/g, '\\"').toLowerCase()
+    const formula = encodeURIComponent(`LOWER({Token}) = "${safeToken}"`)
     const url = `https://api.airtable.com/v0/${AIRTABLE_BASE_ID}/${encodeURIComponent(
       AIRTABLE_TABLE_NAME,
     )}?filterByFormula=${formula}&maxRecords=1`

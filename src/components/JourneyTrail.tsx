@@ -100,8 +100,21 @@ export function JourneyTrail({ etapaAtual, etapasConcluidas, onOpenStage }: Jour
                   <Check size={14} strokeWidth={3} /> Conquista desbloqueada
                 </p>
               )}
-              {status === "future" && (
-                <p className="mt-2 text-xs font-medium text-af-graphite">Disponível em breve na sua jornada</p>
+              {status === "future" && stage.id === etapaAtual + 1 && (
+                <div className="mt-2 flex items-start gap-1.5">
+                  <Lock size={13} strokeWidth={2.5} className="mt-0.5 flex-shrink-0 text-af-navy/50" />
+                  <div>
+                    <p className="text-xs font-semibold text-af-navy/70">
+                      Aguardando o próximo marco do seu projeto
+                    </p>
+                    <p className="mt-0.5 text-[11px] text-af-graphite/80">
+                      Assim que avançarmos, você recebe um novo e-mail da AF.
+                    </p>
+                  </div>
+                </div>
+              )}
+              {status === "future" && stage.id > etapaAtual + 1 && (
+                <p className="mt-2 text-xs font-medium text-af-graphite/60">Etapa futura da sua jornada</p>
               )}
             </div>
           </motion.li>

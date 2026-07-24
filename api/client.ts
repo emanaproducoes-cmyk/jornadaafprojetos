@@ -55,7 +55,7 @@ export default async function handler(req: any, res: any) {
 
     const etapasConcluidas = [1, 2, 3, 4, 5].filter((n) => Boolean(f[`Etapa ${n} Concluída`]))
 
-    const etapaAtualRaw = f["Etapa Atual"]
+    const etapaAtualRaw = f["Etapa do Projeto"]
     const etapaAtual = etapaAtualRaw
       ? Number(etapaAtualRaw)
       : Math.min(5, Math.max(1, (etapasConcluidas[etapasConcluidas.length - 1] || 1)))
